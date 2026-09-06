@@ -31,6 +31,14 @@ namespace BetterArchitect.RuntimePatches
         {
             var category = DefDatabase<DesignationCategoryDef>.GetNamedSilentFail("Ferny_ColonyLocations");
             var thing = DefDatabase<BuildableDef>.GetNamedSilentFail("VEF_OutpostDeliverySpot");
+            if (thing == null || category == null)
+            {
+                Log.Warning(
+                    "[Better Architect Menu] VEFramework_Patch.Postfix: could not assign designation " +
+                    "category (thing=" + (thing == null ? "null" : thing.defName) +
+                    ", category=" + (category == null ? "null" : category.defName) + "). Skipping.");
+                return;
+            }
             thing.designationCategory = category;
         }
     }
